@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+com.jamesplourde.displayfusion.sdPlugin/bin/
+com.jamesplourde.displayfusion.sdPlugin/logs/
+*.streamDeckPlugin

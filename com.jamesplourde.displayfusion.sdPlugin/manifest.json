@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Actions": [
+    {
+      "Icon": "imgs/action-icon",
+      "Name": "Load Monitor Profile",
+      "States": [
+        {
+          "Image": "imgs/action-default"
+        }
+      ],
+      "Tooltip": "Switch to a DisplayFusion Monitor Profile",
+      "UUID": "com.jamesplourde.displayfusion.loadprofile",
+      "PropertyInspectorPath": "ui/loadprofile.html",
+      "SupportedInMultiActions": true
+    }
+  ],
+  "Author": "jamesplourde-ops",
+  "CodePath": "bin/plugin.js",
+  "Description": "Switch DisplayFusion Monitor Profiles with a single button press. Full polished experience with status feedback and easy configuration.",
+  "Icon": "imgs/plugin-icon",
+  "Name": "DisplayFusion Profiles",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "UUID": "com.jamesplourde.displayfusion",
+  "Version": "1.0.0.0",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "URL": "https://github.com/jamesplourde-ops/displayfusion-streamdeck-plugin",
+  "Category": "DisplayFusion",
+  "CategoryIcon": "imgs/category-icon"
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Load Monitor Profile</title>
+  <script src="https://cdn.jsdelivr.net/npm/@elgato/streamdeck@1/dist/property-inspector.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 12px; color: #eee; background: #2d2d2d; }
+    label { display: block; margin-top: 12px; font-size: 12px; color: #aaa; }
+    input { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; background: #1e1e1e; color: #fff; border: 1px solid #444; border-radius: 4px; }
+    .hint { font-size: 11px; color: #888; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div>
+    <label for="profileName">Monitor Profile Name</label>
+    <input type="text" id="profileName" placeholder="e.g. Gaming or Office" />
+    <div class="hint">Exact name as saved in DisplayFusion Monitor Configuration.</div>
+
+    <label for="commandPath">DisplayFusionCommand.exe Path (optional)</label>
+    <input type="text" id="commandPath" placeholder="C:\Program Files (x86)\DisplayFusion\DisplayFusionCommand.exe" />
+    <div class="hint">Leave blank to use the default install path.</div>
+  </div>
+
+  <script>
+    const { streamDeck, action } = SDPIComponents;
+
+    async function loadSettings() {
+      const settings = await action.getSettings();
+      document.getElementById("profileName").value = settings.profileName || "";
+      document.getElementById("commandPath").value = settings.commandPath || "";
+    }
+
+    function saveSettings() {
+      action.setSettings({
+        profileName: document.getElementById("profileName").value,
+        commandPath: document.getElementById("commandPath").value
+      });
+    }
+
+    document.getElementById("profileName").addEventListener("input", saveSettings);
+    document.getElementById("commandPath").addEventListener("input", saveSettings);
+
+    streamDeck.on("connected", loadSettings);
+  </script>
+</body>
+</html>
