@@ -77,6 +77,10 @@ DisplayFusionCommand.exe -monitorloadprofile "Your Profile Name"
 
 This is the same mechanism used by shortcuts, startup scripts, and other automation tools.
 
+## Marketplace
+
+A complete Marketplace submission kit (icons, thumbnail, gallery images, product description, and packaging steps) is available in the conversation assets. See `SUBMISSION.md` for ready-to-copy listing text and instructions.
+
 ## License
 
 MIT
