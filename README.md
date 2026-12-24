@@ -1,8 +1,8 @@
-# DisplayFusion Profiles
+# Monitor Profile Select for Display Fusion
 
-A Stream Deck plugin that loads a saved DisplayFusion monitor profile when you press a key.
+A Stream Deck plugin that loads a saved Display Fusion monitor profile when you press a key.
 
-This is an independent plugin. It is not affiliated with or endorsed by Binary Fortress Software. DisplayFusion is a trademark of Binary Fortress Software.
+This is an independent plugin by Montani Semper Liberi Studios. It is not affiliated with or endorsed by Binary Fortress Software. Display Fusion is a trademark of Binary Fortress Software.
 
 ## Features
 
@@ -41,7 +41,7 @@ Loading still uses only the documented `-monitorloadprofile` command.
 
 1. Build the plugin, or use a packaged `.streamDeckPlugin` file.
 2. Double-click the `.streamDeckPlugin` file to install it.
-3. In Stream Deck, open **DisplayFusion Profiles → Load Monitor Profile**.
+3. In Stream Deck, open **Monitor Profile Select for Display Fusion → Load Monitor Profile**.
 4. Drag the action onto a key.
 5. Pick a saved profile in the property inspector.
 6. Press the key to load that profile.
@@ -78,7 +78,7 @@ You can override the command path in the property inspector.
 
 ## Marketplace
 
-The plugin package includes the icons and manifest fields Stream Deck expects. Marketplace listing still needs a Maker Console submission, a trademark review of the product name, and final gallery media. Draft listing images are in `marketplace/`.
+The Marketplace product name is **Monitor Profile Select for Display Fusion**. The Marketplace author is **Montani Semper Liberi Studios**. The plugin package includes the icons and manifest fields Stream Deck expects. Marketplace listing still needs a Maker Console submission and final gallery media. Draft listing images are in `marketplace/`.
 
 ## License
 

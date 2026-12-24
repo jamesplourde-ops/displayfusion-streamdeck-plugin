@@ -1,5 +1,8 @@
 # Marketplace draft media
 
+Product name: Monitor Profile Select for Display Fusion  
+Author: Montani Semper Liberi Studios
+
 These files are draft assets for Maker Console. They are not part of the installed plugin package.
 
 - `app-icon-288.png` — 288 × 288 Marketplace app icon

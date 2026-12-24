@@ -21,11 +21,11 @@
       "UserTitleEnabled": false
     }
   ],
-  "Author": "jamesplourde-ops",
+  "Author": "Montani Semper Liberi Studios",
   "CodePath": "bin/plugin.js",
-  "Description": "Load saved DisplayFusion monitor profiles from a Stream Deck key. The property inspector lists profiles from the local DisplayFusion installation, and pressing the key runs DisplayFusion's documented command-line tool to apply the selected profile. The key title shows the selected profile name. Requires Windows 10 or later, DisplayFusion, and Stream Deck 7.1 or later. This plugin is an independent integration and is not affiliated with Binary Fortress Software.",
+  "Description": "Monitor Profile Select for Display Fusion loads a saved Display Fusion monitor profile from a Stream Deck key. The property inspector lists profiles from the local Display Fusion installation, and pressing the key runs Display Fusion's documented command-line tool to apply the selected profile. The key title shows the selected profile name. Requires Windows 10 or later, Display Fusion, and Stream Deck 7.1 or later. This plugin is an independent integration by Montani Semper Liberi Studios and is not affiliated with Binary Fortress Software.",
   "Icon": "imgs/plugin-icon",
-  "Name": "DisplayFusion Profiles",
+  "Name": "Monitor Profile Select for Display Fusion",
   "Nodejs": {
     "Version": "24"
   },
@@ -43,6 +43,6 @@
   },
   "URL": "https://github.com/jamesplourde-ops/displayfusion-streamdeck-plugin",
   "SupportURL": "https://github.com/jamesplourde-ops/displayfusion-streamdeck-plugin",
-  "Category": "DisplayFusion Profiles",
+  "Category": "Monitor Profile Select for Display Fusion",
   "CategoryIcon": "imgs/category-icon"
 }

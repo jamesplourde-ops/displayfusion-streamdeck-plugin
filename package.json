@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Stream Deck plugin to switch DisplayFusion Monitor Profiles with a single button press",
+  "description": "Stream Deck plugin to select and load saved Display Fusion monitor profiles",
   "main": "src/plugin.ts",
   "engines": {
     "node": ">=24"
@@ -17,7 +17,7 @@
     "validate": "streamdeck validate com.jamesplourde.displayfusion.sdPlugin --no-update-check",
     "pack": "npm run build && streamdeck pack com.jamesplourde.displayfusion.sdPlugin --output dist --force --no-update-check"
   },
-  "author": "jamesplourde-ops",
+  "author": "Montani Semper Liberi Studios",
   "license": "MIT",
   "devDependencies": {
     "@elgato/cli": "^1.10.8",
