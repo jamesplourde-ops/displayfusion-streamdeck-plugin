@@ -6,20 +6,26 @@
       "Name": "Load Monitor Profile",
       "States": [
         {
-          "Image": "imgs/action-default"
+          "Image": "imgs/action-default",
+          "TitleAlignment": "bottom",
+          "ShowTitle": true
         }
       ],
-      "Tooltip": "Switch to a DisplayFusion Monitor Profile",
+      "Tooltip": "Switch to a saved DisplayFusion monitor profile",
       "UUID": "com.jamesplourde.displayfusion.loadprofile",
       "PropertyInspectorPath": "ui/loadprofile.html",
-      "SupportedInMultiActions": true
+      "SupportedInMultiActions": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false
     }
   ],
-  "Author": "jamesplourde-ops",
+  "Author": "Montani Semper Liberi Studios",
   "CodePath": "bin/plugin.js",
-  "Description": "Switch DisplayFusion Monitor Profiles with a single button press. Full polished experience with status feedback and easy configuration.",
+  "Description": "Monitor Profile Select for Display Fusion loads a saved Display Fusion monitor profile from a Stream Deck key. The property inspector lists profiles from the local Display Fusion installation, and pressing the key runs Display Fusion's documented command-line tool to apply the selected profile. The key title shows the selected profile name. Requires Windows 10 or later, Display Fusion, and Stream Deck 7.1 or later. This plugin is an independent integration by Montani Semper Liberi Studios and is not affiliated with Binary Fortress Software.",
   "Icon": "imgs/plugin-icon",
-  "Name": "DisplayFusion Profiles",
+  "Name": "Monitor Profile Select for Display Fusion",
   "Nodejs": {
     "Version": "24"
   },
@@ -31,11 +37,12 @@
   ],
   "UUID": "com.jamesplourde.displayfusion",
   "Version": "1.0.0.0",
-  "SDKVersion": 2,
+  "SDKVersion": 3,
   "Software": {
     "MinimumVersion": "7.1"
   },
   "URL": "https://github.com/jamesplourde-ops/displayfusion-streamdeck-plugin",
-  "Category": "DisplayFusion",
+  "SupportURL": "https://github.com/jamesplourde-ops/displayfusion-streamdeck-plugin",
+  "Category": "Monitor Profile Select for Display Fusion",
   "CategoryIcon": "imgs/category-icon"
 }

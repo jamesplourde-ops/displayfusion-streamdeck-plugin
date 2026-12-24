@@ -4,3 +4,5 @@ node_modules/
 com.jamesplourde.displayfusion.sdPlugin/bin/
 com.jamesplourde.displayfusion.sdPlugin/logs/
 *.streamDeckPlugin
+dist/
+coverage/
