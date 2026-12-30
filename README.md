@@ -8,8 +8,8 @@ This is an independent plugin by Montani Semper Liberi Studios. It is not affili
 
 - Lists saved DisplayFusion monitor profiles in the property inspector
 - Loads the selected profile with DisplayFusion's documented command-line tool
-- Sets the key title to the selected profile name
-- Shows a Stream Deck alert and title state when DisplayFusion is missing, no profiles exist, or a load fails
+- Uses the selected profile name as the default key title, with an optional per-key override
+- Shows a Stream Deck alert when DisplayFusion is missing, no profiles exist, or a load fails; the default key title also reflects the error when no custom title is set
 - Works in Multi-Actions
 - Windows only
 
@@ -45,6 +45,8 @@ Loading still uses only the documented `-monitorloadprofile` command.
 4. Drag the action onto a key.
 5. Pick a saved profile in the property inspector.
 6. Press the key to load that profile.
+
+To rename a key, select it in Stream Deck and enter your label in the built-in **Title** field. This changes only the label, not the profile the key loads. Clear **Title** to show the automatic profile name again.
 
 ## Development
 

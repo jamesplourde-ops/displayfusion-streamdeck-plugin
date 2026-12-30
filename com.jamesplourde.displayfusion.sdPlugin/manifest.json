@@ -18,7 +18,7 @@
       "Controllers": [
         "Keypad"
       ],
-      "UserTitleEnabled": false
+      "UserTitleEnabled": true
     }
   ],
   "Author": "Montani Semper Liberi Studios",
@@ -36,7 +36,7 @@
     }
   ],
   "UUID": "com.jamesplourde.displayfusion",
-  "Version": "1.0.0.0",
+  "Version": "1.0.1.0",
   "SDKVersion": 3,
   "Software": {
     "MinimumVersion": "7.1"
