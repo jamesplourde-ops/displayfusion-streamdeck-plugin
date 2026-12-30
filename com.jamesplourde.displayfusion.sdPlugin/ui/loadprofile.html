@@ -1,47 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <meta charset="utf-8" />
-  <title>Load Monitor Profile</title>
-  <script src="https://cdn.jsdelivr.net/npm/@elgato/streamdeck@1/dist/property-inspector.js"></script>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 12px; color: #eee; background: #2d2d2d; }
-    label { display: block; margin-top: 12px; font-size: 12px; color: #aaa; }
-    input { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; background: #1e1e1e; color: #fff; border: 1px solid #444; border-radius: 4px; }
-    .hint { font-size: 11px; color: #888; margin-top: 4px; }
-  </style>
-</head>
-<body>
-  <div>
-    <label for="profileName">Monitor Profile Name</label>
-    <input type="text" id="profileName" placeholder="e.g. Gaming or Office" />
-    <div class="hint">Exact name as saved in DisplayFusion Monitor Configuration.</div>
+	<head lang="en">
+		<meta charset="utf-8" />
+		<title>Monitor Profile Select for Display Fusion</title>
+		<script src="sdpi-components.js"></script>
+		<style>
+			.status {
+				font-size: 11px;
+				line-height: 1.4;
+				opacity: 0.85;
+				padding: 4px 0 0;
+			}
+			.status.error {
+				color: #ff8080;
+			}
+		</style>
+	</head>
+	<body>
+		<sdpi-item label="Monitor Profile">
+			<sdpi-select
+				id="profileSelect"
+				setting="profileName"
+				datasource="getProfiles"
+				placeholder="Select a saved profile"
+				loading="Loading profiles..."
+				show-refresh
+				hot-reload
+			></sdpi-select>
+		</sdpi-item>
 
-    <label for="commandPath">DisplayFusionCommand.exe Path (optional)</label>
-    <input type="text" id="commandPath" placeholder="C:\Program Files (x86)\DisplayFusion\DisplayFusionCommand.exe" />
-    <div class="hint">Leave blank to use the default install path.</div>
-  </div>
+		<sdpi-item label="Status">
+			<div id="status" class="status">Looking for DisplayFusion...</div>
+		</sdpi-item>
 
-  <script>
-    const { streamDeck, action } = SDPIComponents;
+		<sdpi-item label="Command Path">
+			<sdpi-textfield
+				id="commandPath"
+				setting="commandPath"
+				placeholder="Auto-detect DisplayFusionCommand.exe"
+			></sdpi-textfield>
+		</sdpi-item>
 
-    async function loadSettings() {
-      const settings = await action.getSettings();
-      document.getElementById("profileName").value = settings.profileName || "";
-      document.getElementById("commandPath").value = settings.commandPath || "";
-    }
+		<sdpi-item>
+			<details>
+				<summary>Setup help</summary>
+				<div class="status">
+					Save profiles in DisplayFusion Monitor Configuration, then pick one here.
+					Leave Command Path blank to auto-detect DisplayFusion. The key title
+					follows the selected profile name.
+					<div>
+						<a id="helpLink" href="https://www.displayfusion.com/HelpGuide/WorkingWithDisplayFusionMonitorProfiles/">
+							DisplayFusion monitor profiles help
+						</a>
+					</div>
+				</div>
+			</details>
+		</sdpi-item>
 
-    function saveSettings() {
-      action.setSettings({
-        profileName: document.getElementById("profileName").value,
-        commandPath: document.getElementById("commandPath").value
-      });
-    }
+		<script>
+			const statusEl = document.getElementById("status");
+			const selectEl = document.getElementById("profileSelect");
 
-    document.getElementById("profileName").addEventListener("input", saveSettings);
-    document.getElementById("commandPath").addEventListener("input", saveSettings);
+			SDPIComponents.streamDeckClient.sendToPropertyInspector.subscribe((event) => {
+				const payload = event?.payload ?? event;
+				if (!payload || payload.event !== "getProfiles") {
+					return;
+				}
 
-    streamDeck.on("connected", loadSettings);
-  </script>
-</body>
+				if (typeof payload.status === "string") {
+					statusEl.textContent = payload.status;
+					statusEl.classList.toggle("error", payload.ok === false);
+				}
+			});
+
+			document.getElementById("commandPath").addEventListener("change", () => {
+				selectEl.refresh?.();
+			});
+
+			document.getElementById("helpLink").addEventListener("click", async (event) => {
+				event.preventDefault();
+				await SDPIComponents.streamDeckClient.send("openUrl", {
+					url: "https://www.displayfusion.com/HelpGuide/WorkingWithDisplayFusionMonitorProfiles/"
+				});
+			});
+		</script>
+	</body>
 </html>

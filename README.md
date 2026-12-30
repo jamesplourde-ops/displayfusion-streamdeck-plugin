@@ -1,85 +1,84 @@
-# DisplayFusion Stream Deck Plugin
+# Monitor Profile Select for Display Fusion
 
-A polished Stream Deck plugin that lets you switch **DisplayFusion Monitor Profiles** with a single button press.
+A Stream Deck plugin that loads a saved Display Fusion monitor profile when you press a key.
+
+This is an independent plugin by Montani Semper Liberi Studios. It is not affiliated with or endorsed by Binary Fortress Software. Display Fusion is a trademark of Binary Fortress Software.
 
 ## Features
 
-- One-button loading of any DisplayFusion Monitor Profile
-- Property inspector to set the profile name and optional custom path to `DisplayFusionCommand.exe`
-- Visual feedback on the key (loading state, success checkmark, or error alert)
-- Title updates to show the active profile name
-- Works with Multi-Actions
-- Windows-only (DisplayFusion requirement)
-- Custom icon inspired by the DisplayFusion "df" logo with Stream Deck styling
+- Lists saved DisplayFusion monitor profiles in the property inspector
+- Loads the selected profile with DisplayFusion's documented command-line tool
+- Sets the key title to the selected profile name
+- Shows a Stream Deck alert and title state when DisplayFusion is missing, no profiles exist, or a load fails
+- Works in Multi-Actions
+- Windows only
 
 ## Requirements
 
-- DisplayFusion Pro (Steam or direct)
-- Elgato Stream Deck software 7.1 or later
-- Node.js 24+ (for development/building)
-- The `@elgato/cli` package (installed via npm) for local linking
+- Windows 10 or later
+- DisplayFusion with at least one saved monitor profile
+- Stream Deck 7.1 or later
+- Node.js 24 or later, for development builds
 
-## Installation (Production)
+## How profile loading works
 
-1. Build the plugin (see Development below) or download a pre-built `.streamDeckPlugin` file.
-2. Double-click the `.streamDeckPlugin` file to install it into Stream Deck.
-3. In the Stream Deck app, find **DisplayFusion Profiles → Load Monitor Profile**.
-4. Drag it onto a key.
-5. In the property inspector, enter the exact name of a Monitor Profile you created in DisplayFusion.
-6. (Optional) Override the path to `DisplayFusionCommand.exe` if your install location differs from the default.
+DisplayFusion documents one external command for this job:
 
-## Local Development & Testing on Your Stream Deck
+```text
+DisplayFusionCommand.exe -monitorloadprofile "profile name"
+```
 
-Follow these steps to build and test the plugin locally on your machine:
+The plugin runs that command with the profile chosen in the property inspector. It does not invent extra command-line switches.
+
+DisplayFusion does **not** document a command-line switch that lists monitor profiles. The documented listing API is `BFS.DisplayFusion.GetMonitorProfiles()` from DisplayFusion's scripting surface. Binary Fortress has said the scripting DLL can be used from external .NET applications, but there is no public sample for calling it from a Stream Deck plugin. The plugin therefore:
+
+1. Tries `DisplayFusionScripting.dll` and `GetMonitorProfiles()`.
+2. If that returns no names, reads profile display names from the current-user registry keys that Binary Fortress support has identified for saved monitor profiles.
+
+Loading still uses only the documented `-monitorloadprofile` command.
+
+## Installation
+
+1. Build the plugin, or use a packaged `.streamDeckPlugin` file.
+2. Double-click the `.streamDeckPlugin` file to install it.
+3. In Stream Deck, open **Monitor Profile Select for Display Fusion → Load Monitor Profile**.
+4. Drag the action onto a key.
+5. Pick a saved profile in the property inspector.
+6. Press the key to load that profile.
+
+## Development
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/jamesplourde-ops/displayfusion-streamdeck-plugin.git
-cd displayfusion-streamdeck-plugin
-
-# 2. Install dependencies
 npm install
-
-# 3. Build the plugin (compiles TypeScript into the .sdPlugin folder)
+npm test
 npm run build
+npm run pack
+```
 
-# 4. Link the plugin for live development (requires Stream Deck software running)
+`npm run pack` writes a `.streamDeckPlugin` file to `dist/`.
+
+To test on a Windows machine with Stream Deck installed:
+
+```bash
+npm run build
 npm run link
-
-# 5. Restart Stream Deck if the plugin does not appear immediately
-#    You can also use:
-npm run watch   # rebuilds and restarts the plugin automatically on file changes
 ```
 
-After linking:
-1. Open the Stream Deck software.
-2. Look for the **DisplayFusion** category (or search for "Load Monitor Profile").
-3. Drag the action onto a key.
-4. Configure the Monitor Profile name in the property inspector.
-5. Press the key to test switching profiles.
+If linking fails, copy `com.jamesplourde.displayfusion.sdPlugin` to `%appdata%\Elgato\StreamDeck\Plugins\` and restart Stream Deck.
 
-**Manual alternative** (if `npm run link` fails):
-- Copy the entire `com.jamesplourde.displayfusion.sdPlugin` folder to:
-  `%appdata%\Elgato\StreamDeck\Plugins\`
-- Restart the Stream Deck application.
+## Default install locations
 
-## Default Command Path
+The plugin looks for `DisplayFusionCommand.exe` in:
 
-`C:\Program Files (x86)\DisplayFusion\DisplayFusionCommand.exe`
+- The uninstall registry `InstallLocation`, when present
+- `C:\Program Files\DisplayFusion\`
+- `C:\Program Files (x86)\DisplayFusion\`
 
-## How It Works
-
-The plugin shells out to DisplayFusion's official command-line tool:
-
-```
-DisplayFusionCommand.exe -monitorloadprofile "Your Profile Name"
-```
-
-This is the same mechanism used by shortcuts, startup scripts, and other automation tools.
+You can override the command path in the property inspector.
 
 ## Marketplace
 
-A complete Marketplace submission kit (icons, thumbnail, gallery images, product description, and packaging steps) is available in the conversation assets. See `SUBMISSION.md` for ready-to-copy listing text and instructions.
+The Marketplace product name is **Monitor Profile Select for Display Fusion**. The Marketplace author is **Montani Semper Liberi Studios**. The plugin package includes the icons and manifest fields Stream Deck expects. Marketplace listing still needs a Maker Console submission and final gallery media. Draft listing images are in `marketplace/`.
 
 ## License
 
